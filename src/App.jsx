@@ -25,7 +25,7 @@ export default function App() {
 
   const renderPage = () => {
     switch (activePage) {
-      case 'Home':       return <HomePage onNavigate={setActivePage} />
+      case 'Home':       return <HomePage onNavigate={setActivePage} user={user} onAuthOpen={setAuthModal} />
       case 'Exchange':   return <ExchangePage user={user} onAuthOpen={setAuthModal} />
       case 'Send Money': return <SendMoneyPage />
       case 'Business':   return <BusinessPage />

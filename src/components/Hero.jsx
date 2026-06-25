@@ -7,7 +7,7 @@ const avatars = [
   'https://i.pravatar.cc/80?img=45',
 ]
 
-export default function Hero({ onNavigate }) {
+export default function Hero({ onNavigate, user, onAuthOpen }) {
   return (
     <section className="hero container">
       <div className="hero-left">
@@ -41,7 +41,7 @@ export default function Hero({ onNavigate }) {
         </div>
       </div>
       <div className="hero-right">
-        <ExchangeCard />
+        <ExchangeCard user={user} onAuthOpen={onAuthOpen} />
       </div>
     </section>
   )

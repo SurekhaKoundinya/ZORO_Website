@@ -86,11 +86,13 @@ export default function ExchangeCard({ user, onAuthOpen }) {
   const [send, setSend] = useState(1000)
   const [fromCode, setFromCode] = useState('USD')
   const [showSuccess, setShowSuccess] = useState(false)
+  const [reversed, setReversed] = useState(false)
 
   const from = CURRENCIES.find((c) => c.code === fromCode)
   const rate = from.rateToINR
+  const effectiveRate = reversed ? (1 / rate) : rate
 
-  const receive = (send * rate).toLocaleString('en-IN', {
+  const receive = (send * effectiveRate).toLocaleString('en-IN', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })
@@ -109,7 +111,7 @@ export default function ExchangeCard({ user, onAuthOpen }) {
       <div className="exchange-card">
         <h3>Exchange Money</h3>
 
-        <div className="field-label">You Send</div>
+        <div className="field-label">You Send {reversed ? "(INR)" : ""}</div>
         <div className="money-input">
           <input
             type="number"
@@ -124,10 +126,10 @@ export default function ExchangeCard({ user, onAuthOpen }) {
         </div>
 
         <div className="swap-row">
-          <button className="swap-btn" aria-label="Swap currencies">⇅</button>
+          <button className="swap-btn" aria-label="Swap currencies" onClick={() => setReversed(!reversed)}>⇅</button>
         </div>
 
-        <div className="field-label">You Receive</div>
+        <div className="field-label">You Receive {reversed ? `(${fromCode})` : ""}</div>
         <div className="money-input">
           <input type="text" value={receive} readOnly />
           <div className="currency">
@@ -140,7 +142,7 @@ export default function ExchangeCard({ user, onAuthOpen }) {
         </div>
 
         <div className="rate-bar">
-          <span>1 {fromCode} = {rate} INR</span>
+          <span>{reversed ? `1 INR = ${(1/rate).toFixed(4)} ${fromCode}` : `1 ${fromCode} = ${rate} INR`}</span>
           <span className="rate-up">+0.35% ↑</span>
         </div>
 
